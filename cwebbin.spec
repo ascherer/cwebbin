@@ -35,8 +35,8 @@ Distribution: openSUSE 42 (x86_64)
 %endif
 BuildRoot: %{_tmppath}/%{name}-%{version}-root
 
-Version: 4.12.2
-Release: 2025.1
+Version: 4.12.3
+Release: 2026
 
 # Start with CTWILL; only very few things are actually used
 Source0: ftp://ftp.cs.stanford.edu/pub/ctwill/ctwill.tar.gz
@@ -58,7 +58,7 @@ Patch6: 0006-Rename-page-dimensions-to-match-cwebmac.patch
 %global __make %{__make} -f Makefile.unix \\\
 	-e PDFTEX=pdftex \\\
 	-e TEXMFDIR=%{__texlive_local} \\\
-	%{!?with_texlive:-e CWEBINPUTS=%{_libdir}/cweb}
+	%{!?with_texlive:-e CWEBINPUTS=%{_datadir}/cweb}
 
 %global __pandoc %{_bindir}/pandoc \\\
 	--standalone --from markdown+all_symbols_escapable --to man
@@ -108,16 +108,11 @@ do %{__sed_i} -e "s/@@VERSION@@/Version %{version} [CWEBbin %{release}]/" $f; do
 	-e DCHANGES=cwebman-w2c.ch cwebman-w2c.ch \
 	prod-cweave.w prod-twill.w
 
-%{__fcl} common.w comm-w2c.ch > comm-lines.ch 2>/dev/null
-mv comm-lines.ch comm-w2c.ch
-%{__fcl} ctangle.w ctang-w2c.ch > ctang-lines.ch 2>/dev/null
-mv ctang-lines.ch ctang-w2c.ch
-%{__fcl} cweave.w cweav-w2c.ch > cweav-lines.ch 2>/dev/null
-mv cweav-lines.ch cweav-w2c.ch
-%{__fcl} cweave.w ctwill-w2c.ch > ctwill-lines.ch 2>/dev/null
-mv ctwill-lines.ch ctwill-w2c.ch
-%{__fcl} cwebman.tex cwebman-w2c.ch > cwebman-lines.ch 2>/dev/null
-mv cwebman-lines.ch cwebman-w2c.ch
+( %{__fcl} common.w comm-w2c.ch 2>/dev/null ) 1<> comm-w2c.ch
+( %{__fcl} ctangle.w ctang-w2c.ch 2>/dev/null ) 1<> ctang-w2c.ch
+( %{__fcl} cweave.w cweav-w2c.ch 2>/dev/null ) 1<> cweav-w2c.ch
+( %{__fcl} cweave.w ctwill-w2c.ch 2>/dev/null ) 1<> ctwill-w2c.ch
+( %{__fcl} cwebman.tex cwebman-w2c.ch 2>/dev/null ) 1<> cwebman-w2c.ch
 %{__sed_i} -e "/@x/s/\[0\.[0-9]\] //" cwebman-w2c.ch
 
 %else
@@ -149,6 +144,7 @@ for m in proof twinx; do %{__mv} ${m}mac.tex ct${m}mac.tex; done
 %{__mv} texinputs/dproofmac.tex texinputs/dctproofmac.tex
 %{__mv} texinputs/pdfproofmac.tex texinputs/pdfctproofmac.tex
 %{__mv} proofsort ctwill-proofsort
+%{__mv} refsort2 ctwill-refsort2
 %{__sed_i} -e "s/\(proofmac\)/ct\1/" texinputs/dctproofmac.tex
 %{__sed_i} -e "s/\(twinxmac\)/ct\1/" twinx.w
 
@@ -170,19 +166,17 @@ done
 
 %{__sed_i} -e "s/\(proofmac\)/ct\1/g" \
 	-e "s/\(proofsort\)/ctwill-\1/g" \
-	-e "s/\(\# Public\)/\# \$Id\$\n\1/" \
-	-e "s/\"This is \$progname (2023)./\$progname.' \$Revision\$ \$Date\$'.\"/" \
 	ctwill-proofsort
 
-%{__sed_i} -e "s/\(refsort\)/twill-\1/g" \
-	-e "s/\(\# Public\)/\# \$Id\$\n\1/" \
-	-e "s/\"This is \$progname (2023)./\$progname.' \$Revision\$ \$Date\$'.\"/" \
-	twill-refsort
+%{__sed_i} -e "s/\(refsort\)/ctwill-\1/g" \
+	ctwill-refsort2
+
+%{__sed_i} -e "s/\(refsort\)/twill-\1/g" twill-refsort
 
 %{__pax} *-w2c.ch comm-w2c.h prod-*.w ct*mac.tex po man tests \
 	cwebinputs texinputs refsort.w refsort.ch twinx.w twinx.ch \
 	*.bux *-mini.ch ctwill-hint.ch twinx-startup.tex \
-	ctwill-proofsort twill-refsort \
+	ctwill-proofsort ctwill-refsort2 twill-refsort \
 	-L -wzf %{getenv:PWD}/cweb-texlive.tar.gz \
 	-s ,^man,texk/web2c/man, -s ,^,texk/web2c/cwebdir/,
 
@@ -206,10 +200,24 @@ do %{__sed_i} -e "s/Web2c .*\[at\]/CWEBbin %{version}/" $m.1; done
 
 %files
 %if ! %{with texlive}
-%{_bindir}/*
+%{_bindir}/ctangle
+%{_bindir}/cweave
+%{_bindir}/ctwill
+%{_bindir}/refsort
+%{_bindir}/refsort2
+%{_bindir}/proofsort
+%{_bindir}/twinx
 %{_datadir}/emacs/site-lisp/cweb.el
-%{_libdir}/cweb/*
-%{_mandir}/man1/*
+%{_datadir}/cweb/c++lib.w
+%{_datadir}/cweb/c++1xlib.w
+%{_datadir}/cweb/iso_types.w
+%{_mandir}/man1/cweb.1.gz
+%{_mandir}/man1/ctangle.1.gz
+%{_mandir}/man1/cweave.1.gz
+%{_mandir}/man1/ctwill.1.gz
+%{_mandir}/man1/refsort.1.gz
+%{_mandir}/man1/refsort2.1.gz
+%{_mandir}/man1/twinx.1.gz
 %{_datadir}/locale/de/LC_MESSAGES/cweb.mo
 %{_datadir}/locale/it/LC_MESSAGES/cweb.mo
 %{__texlive_local}/tex/plain/cweb/*
@@ -222,6 +230,9 @@ do %{__sed_i} -e "s/Web2c .*\[at\]/CWEBbin %{version}/" $m.1; done
 %{__texhash}
 
 %changelog
+* Mon Dec 21 2026 Andreas Scherer <https://ascherer.github.io>
+- Tuneup for CWEB 4.12.3
+
 * Sun Jul 27 2025 Andreas Scherer <https://ascherer.github.io>
 - Tuneup for CWEB 4.12.2
 

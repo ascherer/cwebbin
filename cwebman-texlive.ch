@@ -77,13 +77,13 @@ For a complete history of the changes made to CWEBMAN.TEX see CWEBMAN-PATCH.CH.
 \def\runninghead{{\ninett CWEB} USER MANUAL (@VERSION@)}
 @y
 \def\Kpathsea/{{\mc KPATHSEA\spacefactor1000}}
-\def\runninghead{{\ninett CWEB} USER MANUAL (Version 4.12.2 [\TeX~Live])}
+\def\runninghead{{\ninett CWEB} USER MANUAL (Version 4.12.3 [\TeX~Live])}
 @z
 ------------------------------------------------------------------------------
 @x l.80 of CWEBMAN-PATCH.CH
 \footnote*{This document describes the extended \.{CWEB} (@VERSION@).}}
 @y
-\footnote*{This document describes the extended \.{CWEB} (Version 4.12.2 [\TeX~Live]).}}
+\footnote*{This document describes the extended \.{CWEB} (Version 4.12.3 [\TeX~Live]).}}
 @z
 ------------------------------------------------------------------------------
 @x l.79
@@ -141,14 +141,6 @@ lookup with \Kpathsea/\X~of} \pdfURL{appendix~D}{common-changes.pdf} to look
 for it.
 % FIXME
 (This is true for any other input or change file lookup.)}
-@z
-------------------------------------------------------------------------------
-@x l.1025
-except for error messages.
-@y
-except for error messages.%
-\cwebfootnote{\.{CWEB} in \TeX~Live runs `\.{--quiet}ly', i.\,e.,
-options `\.{b}', `\.{h}', and `\.{p}' are `off' by default.}
 @z
 ------------------------------------------------------------------------------
 @x l.1031 and l.33 of CWEBMAN-EXTENSIONS.CH
@@ -265,6 +257,6 @@ And here's what the same excerpt looks like when typeset.
 @x l.1613 and l.86 of CWEBMAN-PATCH.CH
   \.{ { }\\vskip 15pt \\centerline\{(@VERSION@)\}{ }\\vfill\}}\cr}$$
 @y
-  \.{ { }\\vskip 15pt \\centerline\{(Version 4.12.2)\}{ }\\vfill\}}\cr}$$
+  \.{ { }\\vskip 15pt \\centerline\{(Version 4.12.3)\}{ }\\vfill\}}\cr}$$
 @z
 ------------------------------------------------------------------------------

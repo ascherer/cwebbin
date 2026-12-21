@@ -1,6 +1,6 @@
 								-*-Web-*-
 This file, CWEAV-FOO.CH, is part of CWEBBIN (@VERSION@).
-It is a changefile for CWEAVE.W, Version 4.12.2.
+It is a changefile for CWEAVE.W, Version 4.12.3.
 
 Technically, CWEAV-FOO.CH is constructed from a multitude of separate
 change files by applying Klaus Guntermann's TIE processor.  Any comments
@@ -11,7 +11,7 @@ Authors and Contributors:
 (JFA) Jorge Fernandez Arnaiz
   (arnaiz@@redvax1.dgsca.unam.mx).
 
-(BOB) (bob@microprograms.com).
+(BOB) (bob@@microprograms.com).
 
 (H2B) Hans-Hermann Bode, Universität Osnabrück,
   (hhbode@@dosuni1.rz.uni-osnabrueck.de or HHBODE@@DOSUNI1.BITNET).
@@ -189,17 +189,18 @@ p21	29 October 2005	AS	ANSI C++ patches for patch level [p21].
 2024	12 August 2024		AS	tuneup for CWEB 4.12 [2024].
 2025	01 January 2025		AS	tuneup for CWEB 4.12.1 [2025].
 2025	27 July 2025		AS	tuneup for CWEB 4.12.2 [2025].
+2026	21 December 2026	AS	tuneup for CWEB 4.12.3 [2026].
 ------------------------------------------------------------------------------
 Material in limbo.
 
 @x l.34
-\def\title{CWEAVE (Version 4.12.2)}
+\def\title{CWEAVE (Version 4.12.3)}
 @y
 \def\title{CWEAVE (@VERSION@)}
 @z
 
 @x l.38
-  \centerline{(Version 4.12.2)}
+  \centerline{(Version 4.12.3)}
 @y
   \centerline{(@VERSION@)}
 @z
@@ -215,7 +216,7 @@ z
 Section 1.
 
 @x l.69
-@d banner "This is CWEAVE (Version 4.12.2)"
+@d banner "This is CWEAVE (Version 4.12.3)"
 @y
 @d banner "This is CWEAVE (@VERSION@)"
 @z
@@ -230,7 +231,7 @@ Sections 3--18.
 
 Addendum.
 
-@x l.4886
+@x l.4887
 @** Index.
 @y
 @** Extensions to {\tentex CWEB}.  The following sections introduce new or
