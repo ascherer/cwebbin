@@ -35,8 +35,8 @@ Distribution: openSUSE 42 (x86_64)
 %endif
 BuildRoot: %{_tmppath}/%{name}-%{version}-root
 
-Version: 4.12.2
-Release: 2025.1
+Version: 4.12.3
+Release: 2026
 
 # Start with CTWILL; only very few things are actually used
 Source0: ftp://ftp.cs.stanford.edu/pub/ctwill/ctwill.tar.gz
@@ -211,13 +211,13 @@ do %{__sed_i} -e "s/Web2c .*\[at\]/CWEBbin %{version}/" $m.1; done
 %{_datadir}/cweb/c++lib.w
 %{_datadir}/cweb/c++1xlib.w
 %{_datadir}/cweb/iso_types.w
-%{_mandir}/man1/cweb.1
-%{_mandir}/man1/ctangle.1
-%{_mandir}/man1/cweave.1
-%{_mandir}/man1/ctwill.1
-%{_mandir}/man1/refsort.1
-%{_mandir}/man1/refsort2.1
-%{_mandir}/man1/twinx.1
+%{_mandir}/man1/cweb.1.gz
+%{_mandir}/man1/ctangle.1.gz
+%{_mandir}/man1/cweave.1.gz
+%{_mandir}/man1/ctwill.1.gz
+%{_mandir}/man1/refsort.1.gz
+%{_mandir}/man1/refsort2.1.gz
+%{_mandir}/man1/twinx.1.gz
 %{_datadir}/locale/de/LC_MESSAGES/cweb.mo
 %{_datadir}/locale/it/LC_MESSAGES/cweb.mo
 %{__texlive_local}/tex/plain/cweb/*
@@ -230,6 +230,9 @@ do %{__sed_i} -e "s/Web2c .*\[at\]/CWEBbin %{version}/" $m.1; done
 %{__texhash}
 
 %changelog
+* Mon Dec 21 2026 Andreas Scherer <https://ascherer.github.io>
+- Tuneup for CWEB 4.12.3
+
 * Sun Jul 27 2025 Andreas Scherer <https://ascherer.github.io>
 - Tuneup for CWEB 4.12.2
 

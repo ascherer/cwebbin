@@ -1,5 +1,5 @@
 								-*-Web-*-
-This file, WC-ANSI.CH, is part of CWEBBIN (Version 4.12.2).
+This file, WC-ANSI.CH, is part of CWEBBIN (2026).
 
 This program is distributed WITHOUT ANY WARRANTY, express or implied.
 
